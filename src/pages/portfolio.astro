@@ -1,48 +1,5 @@
 ---
-/**
- * src/pages/portfolio.astro — Portfolio (Masters Application)
- * ============================================================
- * Rebuilt 2026-11-20 from the live page (javierfloresaudio.com/portfolio)
- * with ALL corrections from PORTFOLIO_AUDIT_FIX_PLAN.md applied.
- *
- * DECISION (Javier, 2026-11-19): the plugin project is named ORBIT.
- * Task R (rename) is skipped — ORBIT is the name. No IBTRDAI / RIME
- * appears anywhere in this file.
- *
- * Corrections applied (plan tasks):
- *  T2 — ORBIT heading has NO "(ReSound)" tag.
- *  T3 — the invented "ORBIT Master's paper (PDF, ~30 pages)" placeholder
- *        is GONE. The ORBIT media slots are the demo video + the
- *        "UI screenshot, after UI rebuild" slot from the v3 plan.
- *  T4 — STELA role is "Founder & Lead" (was "Founder & CEO").
- *  T5 — the single READ MORE button ("Read more on Audio Engineering")
- *        points to /engineering — verified live. No other READ MORE
- *        buttons exist on this page.
- *  T6 — the floating "CURATED PLAYLIST" Spotify toggle (#ambient-hud,
- *        rendered site-wide by the Layout) is hidden on THIS page only
- *        via the <style is:global> block below. The component itself
- *        is untouched and stays on every other page.
- *  T7 — placeholder/section spacing tightened so the page reads as
- *        intentional while the media is still missing (see the
- *        "T7 — tightened spacing" notes in the <style> block).
- *
- * NOT in this file (separate plan tasks, separate files):
- *  T8 — "7+ years" -> "8+ years" belongs in src/pages/experience.astro.
- *  T9 — footer navigation belongs in the footer component.
- *  Media plan — the 6 media slots below are EMPTY placeholders on
- *    purpose. No durations, no PDF links, no media invented here.
- *    Fill them in the media plan (ReSound needs 3 timed clips
- *    totalling 10-15 min, each with a stated duration).
- *
- * ASSUMPTION — Layout import (adjust only this line if needed):
- *  This page assumes a shared layout at ../layouts/Layout.astro that
- *  accepts `title` and `description` props and renders the page
- *  content via <slot /> inside <main id="main-content">. The header,
- *  menu, contact section, footer and Spotify HUD all live in that
- *  layout, so they are NOT duplicated here. If your layout file is
- *  named or located differently, change the import path below and
- *  nothing else.
- */
+
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -55,12 +12,12 @@ import Layout from "../layouts/Layout.astro";
     <section class="portfolio-hero">
       <div class="hero-inner">
         <span class="hero-badge">Selected Projects</span>
-        <h1 class="hero-title">Portfolio — Masters Application</h1>
+        <h1 class="hero-title">Portfolio for Masters Application</h1>
         <p class="hero-subtitle">
-          Lead Audio Engineer, Disney Cruise Line · 5 years · Immersive Audio · Live Theatre · Community Leadership
+          Lead Audio Engineer, Disney Cruise Line
         </p>
         <p class="hero-meta">
-          3 projects — for ReSound, Chalmers, WAVES Plus, and Pompeu Fabra applications, January 2027
+          · Immersive Audio · Live Theatre · Community Leadership
         </p>
         <div class="divider-line"></div>
       </div>
@@ -73,7 +30,7 @@ import Layout from "../layouts/Layout.astro";
         <div class="inner">
           <div class="project-header">
             <span class="section-tag">Project 01 · Immersive Audio &amp; Systems Leadership</span>
-            <h2>Disney Cruise Line — Audio Lead (5 years)</h2>
+            <h2>Disney Cruise Line — Audio Lead</h2>
             <p class="role-statement">
               <strong>My role:</strong> Audio Lead / Lead Audio Technician, Disney Cruise Line, Walt Disney Theater
             </p>
@@ -84,25 +41,24 @@ import Layout from "../layouts/Layout.astro";
               <h3>Reflective Overview</h3>
               <p>
                 Over 5 years as Audio Lead with Disney Cruise Line, I have overseen thousands of
-                performances in high-pressure theatrical environments, ensuring pristine acoustic
+                performances in high-pressure theatrical environments, ensuring acoustic
                 fidelity and sonic immersion across Broadway-caliber productions. A central pillar of
                 my leadership is managing cast installs: recreating and preserving the original sound
-                design of each show for every newly incoming cast. This involves rigorous 4-hour
+                design of each show for every newly incoming cast. This involves rigorous
                 dedicated EQ sessions for each of the 3 flagship stage shows per cast transition.
               </p>
               <p>
                 For every individual performer, act, and show cue, I select microphones, fit them
-                optimally for capsule positioning and physical decoupling, and finely tune
-                equalization, dynamic processing, and stage acoustic balance. Working closely with
-                Disney Senior Sound Designers and Vocal Directors, we consistently uphold Disney's
-                global gold standard for theatrical sound quality.
+                optimally for capsule positioning, and finely tune equalization, dynamic processing, and stage acoustic balance.
+                Working closely with Disney Senior Sound Designers and Vocal Directors, we consistently uphold Disney's
+                global standard for theatrical sound quality.
               </p>
             </div>
 
             <!-- Sub-sections a, b, c -->
             <div class="subsections-grid">
               <div class="sub-card">
-                <span class="sub-tag">01.A</span>
+                <span class="sub-tag">Project 1-A</span>
                 <h4>Cast Installs &amp; EQ Sessions</h4>
                 <p>
                   Recreating show sound design with each new cast cycle. Leading systematic 4-hour
@@ -112,7 +68,7 @@ import Layout from "../layouts/Layout.astro";
                 </p>
               </div>
               <div class="sub-card">
-                <span class="sub-tag">01.B</span>
+                <span class="sub-tag">Project 1-B</span>
                 <h4>Dry Docks &amp; Systems Calibration</h4>
                 <p>
                   Spearheading shipyard dry-dock audio re-engineering: redesigning and aligning line
@@ -122,30 +78,16 @@ import Layout from "../layouts/Layout.astro";
                 </p>
               </div>
               <div class="sub-card">
-                <span class="sub-tag">01.C</span>
-                <h4>Current Project — Disney Dream, Walt Disney Theater</h4>
+                <span class="sub-tag">Project 1-C</span>
+                <h4>Current Project: Dream, WDT</h4>
                 <p>
-                  Collaborating with shoreside sound designers to update venue show sound designs.
-                  Developing spatial audio maps from Disney Dream Walt Disney Theater architectural
-                  and electrical schematics to implement object-based audio mixing in the venue.
+                  Collaborating with shoreside team to update venue show sound designs.
+                  Developing spatial audio maps from Disney Dream Walt Disney Theater to implement object-based audio in the venue.
                   Responsibilities include interpreting venue schematics, authoring QLab 5 spatial
                   audio maps, redesigning Yamaha PM10 show files, scenes, mix busses, and matrices,
-                  re-routing Dante AoIP mixing matrices, and calibrating multi-channel acoustic
-                  levels for immersive object-based spatialization.
+                  re-routing Dante AoIP mixing matrices, and calibrating levels for immersive audio.
                 </p>
               </div>
-            </div>
-
-            <!-- Tech Specs Badges -->
-            <div class="tech-specs">
-              <span class="spec-badge">5 Years Audio Lead</span>
-              <span class="spec-badge">Walt Disney Theater</span>
-              <span class="spec-badge">Yamaha Rivage PM10</span>
-              <span class="spec-badge">QLab 5 Object-Based Audio</span>
-              <span class="spec-badge">Dante AoIP Networks</span>
-              <span class="spec-badge">Q-SYS Ecosystem</span>
-              <span class="spec-badge">Clear-Com Matrix Intercom</span>
-              <span class="spec-badge">Shure Axient Digital</span>
             </div>
 
             <!-- Media Placeholders (Empty slots clearly labelled) -->
@@ -187,13 +129,12 @@ import Layout from "../layouts/Layout.astro";
         <div class="inner">
           <div class="project-header">
             <span class="section-tag">Project 02 · Audio DSP &amp; Immersive Research</span>
-            <h2>ORBIT — Immersive Binaural Mixer for NDH 30, AI-assisted research</h2>
+            <h2>ORBIT — Immersive Binaural Mixer, AI-assisted research</h2>
             <p class="role-statement">
-              <strong>My role:</strong> Independent researcher / developer, personal learning tool
+              <strong>My role:</strong> Independent researcher / developer, personal tool
             </p>
             <p class="project-status">
-              <strong>Status:</strong> Research in progress, v1.1, UI currently being rebuilt. Not a
-              finished commercial plugin, not distributed.
+              <strong>Status:</strong> Work in progress. Not a finished commercial plugin, not distributed.
             </p>
           </div>
 
@@ -201,7 +142,7 @@ import Layout from "../layouts/Layout.astro";
             <div class="reflective-block">
               <h3>Reflective Overview &amp; Technical Methodology</h3>
               <p>
-                <strong>ORBIT</strong> (Immersive Binaural Mixer for NDH 30, AI-assisted research —
+                <strong>ORBIT</strong> (Immersive Binaural Mixer, AI-assisted research —
                 part of the <em>Immersive Binaural Tools Research and Development with AI</em>
                 project) is a personal, independent research tool engineered specifically for my own
                 workflow, created to learn and master immersive mixing “in the box” using my Neumann
@@ -245,24 +186,11 @@ import Layout from "../layouts/Layout.astro";
               </p>
               <p class="disclaimer-text">
                 <em>
-                  Independent Research Notice: ORBIT is an independent academic learning project. It
+                  Independent Research Notice: ORBIT is an independent learning project. It
                   is not affiliated with, endorsed by, or a copy of any commercial hardware or
                   software manufacturer, and is not distributed commercially.
                 </em>
               </p>
-            </div>
-
-            <!-- Tech Badges -->
-            <div class="tech-specs">
-              <span class="spec-badge">C++ / JUCE Framework</span>
-              <span class="spec-badge">Apple vDSP (M1 Pro Vectorized)</span>
-              <span class="spec-badge">Spatial HRTF &amp; .sofa Loading</span>
-              <span class="spec-badge">FIR Partitioned Convolution</span>
-              <span class="spec-badge">Immersive Formats (up to 7.1.4)</span>
-              <span class="spec-badge">OSC Head Tracking (Yaw/Pitch/Roll)</span>
-              <span class="spec-badge">Oratory1990 NDH 30 Calibration</span>
-              <span class="spec-badge">Clean-Room Open-Source DSP (IEM / SPARTA)</span>
-              <span class="spec-badge">AI-Assisted Plugin Engineering</span>
             </div>
 
             <!-- Media Placeholders (Empty slots clearly labelled) -->
@@ -329,17 +257,6 @@ import Layout from "../layouts/Layout.astro";
                 and lasting: empower technicians with premier technical education, professional
                 recognition, and collaborative regional networking.
               </p>
-            </div>
-
-            <!-- Tech / Strategy Badges -->
-            <div class="tech-specs">
-              <span class="spec-badge">Master's Final Project</span>
-              <span class="spec-badge">UDLAP</span>
-              <span class="spec-badge">Community Architecture</span>
-              <span class="spec-badge">Brand Identity &amp; Digital Style Guide</span>
-              <span class="spec-badge">Multi-Channel Activation</span>
-              <span class="spec-badge">Utility Marketing Strategy</span>
-              <span class="spec-badge">Latin America Entertainment Tech</span>
             </div>
 
             <!-- Media / Attachment Placeholders (Empty slots clearly labelled) -->
@@ -537,7 +454,7 @@ import Layout from "../layouts/Layout.astro";
   .divider-line {
     background: linear-gradient(90deg, #00e5ff, #3b82f6);
     border-radius: 2px;
-    width: 60px;
+    width: 600px;
     height: 4px;
     margin: 0 auto;
   }
